@@ -1,0 +1,125 @@
+/* Radova Wiki — Modern 3-Zone Docs UX Layout (loaded async, below-the-fold) */
+
+/* 3-Zone Docs Shell (Left Nav + Main Content + Optional Right TOC) */
+.docs-shell{width:100%;padding-block:clamp(2rem,4vw,3.25rem) clamp(4rem,7vw,5.5rem);padding-inline:max(var(--pad-x,1rem),calc((100% - var(--container-max,1200px))/2));display:grid;grid-template-columns:1fr;gap:2rem;align-items:start}
+@media (min-width:1024px){
+  .docs-shell{grid-template-columns:230px minmax(0,1fr);gap:3rem}
+  .docs-shell--article{grid-template-columns:230px minmax(0,1fr) 200px;gap:2.5rem 3rem}
+}
+
+/* Left Sidebar Navigation */
+.docs-nav{display:none}
+@media (min-width:1024px){
+  .docs-nav{display:flex;flex-direction:column;gap:1.5rem;position:sticky;top:5.5rem;padding-inline-end:1.25rem;border-inline-end:1px solid var(--border-line)}
+}
+.docs-nav-group h2{font:700 11px/1.2 var(--font-mono);text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin:0 0 0.55rem;padding-inline-start:0.65rem}
+.docs-nav-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px}
+.docs-nav-list a{display:flex;align-items:center;padding:0.48rem 0.65rem;border-radius:8px;font-size:14px;font-weight:500;color:var(--text-muted);text-decoration:none;transition:background .12s ease,color .12s ease}
+.docs-nav-list a:hover{background:var(--surface-subtle);color:var(--text-primary)}
+.docs-nav-list a[aria-current="page"]{background:rgba(219,0,15,0.08);color:var(--red-900);font-weight:700}
+:root[data-theme="dark"] .docs-nav-list a[aria-current="page"]{background:rgba(255,107,116,0.14);color:#FF6B74}
+
+/* Mobile Docs Menu (<details>, zero-JS) */
+.docs-mobile-nav{border:1px solid var(--border-card);border-radius:12px;background:var(--surface-subtle);padding:0.75rem 1rem}
+.docs-mobile-nav summary{font:700 13px/1.4 var(--font-mono);text-transform:uppercase;letter-spacing:0.05em;color:var(--text-primary);cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}
+.docs-mobile-nav summary::after{content:"+";font-size:16px;color:var(--red-600)}
+.docs-mobile-nav[open] summary::after{content:"\2212"}
+.docs-mobile-nav .docs-nav-list{margin-top:0.75rem;padding-top:0.65rem;border-top:1px solid var(--border-line)}
+@media (min-width:1024px){.docs-mobile-nav{display:none}}
+
+/* Center Content */
+.docs-main{min-width:0}
+.docs-article{min-width:0;max-width:70ch}
+
+/* Right Sticky TOC */
+.docs-toc{display:none}
+@media (min-width:1024px){
+  .docs-toc{display:block;position:sticky;top:5.5rem;border-inline-start:1px solid var(--border-line);padding-inline-start:1rem}
+}
+.docs-toc h2{font:700 11px/1.2 var(--font-mono);text-transform:uppercase;letter-spacing:0.08em;color:var(--text-muted);margin:0 0 0.7rem}
+.docs-toc ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:0.45rem}
+.docs-toc a{font-size:13.5px;color:var(--text-muted);text-decoration:none;line-height:1.4;display:block;padding:0.12rem 0}
+.docs-toc a:hover{color:var(--text-heading)}
+
+/* Search bar (Wiki Home) */
+.wiki-search{display:flex;align-items:center;gap:0.75rem;max-width:520px;margin:1.5rem 0 1.25rem;background:var(--surface-subtle);border:1px solid var(--border-card);border-radius:12px;padding:0.35rem 0.5rem 0.35rem 1rem;transition:border-color .15s ease,box-shadow .15s ease}
+.wiki-search:focus-within{border-color:var(--red-600);box-shadow:0 0 0 3px rgba(219,0,15,0.12)}
+.wiki-search input{flex:1;min-width:0;border:0;background:transparent;color:var(--text-primary);font:15px/1.4 var(--font-body);padding:0.45rem 0;outline:none}
+.wiki-search input::placeholder{color:var(--text-muted);opacity:0.85}
+.wiki-search kbd{font:700 11px/1 var(--font-mono);color:var(--text-muted);background:var(--surface-card);border:1px solid var(--border-card);border-radius:6px;padding:0.32rem 0.48rem;flex-shrink:0}
+.wiki-empty{display:none;padding:1.5rem 0;color:var(--text-muted);font-size:15px}
+.wiki-empty.is-visible{display:block}
+
+/* Modern Directory Grid */
+.wiki-grid{display:grid;grid-template-columns:1fr;gap:1.25rem;margin-top:2rem}
+@media (min-width:640px){.wiki-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}}
+.wiki-card{background:var(--surface-card);border:1px solid var(--border-card);border-radius:16px;padding:1.5rem;display:flex;flex-direction:column;gap:0.9rem;transition:border-color .18s ease,transform .18s ease}
+.wiki-card:hover{border-color:rgba(219,0,15,0.35);transform:translateY(-2px)}
+.wiki-card-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.wiki-card-num{font:700 11.5px/1 var(--font-mono);color:var(--red-600);letter-spacing:0.08em}
+.wiki-card h2{font-size:1.15rem;font-weight:900;margin:0;letter-spacing:-0.015em}
+.wiki-links{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
+.wiki-links li{border-top:1px solid var(--border-line);padding:0.75rem 0;display:flex;flex-direction:column;gap:0.18rem}
+.wiki-links li:first-child{border-top:0;padding-top:0.2rem}
+.wiki-links li:last-child{padding-bottom:0}
+.wiki-links a{display:flex;align-items:center;justify-content:space-between;gap:0.75rem;color:var(--text-primary);font-weight:700;font-size:14.5px;text-decoration:none}
+.wiki-links a::after{content:"\2192";font-family:var(--font-mono);font-size:13.5px;color:var(--text-muted);transition:transform .15s ease,color .15s ease}
+.wiki-links a:hover{color:var(--red-600)}
+.wiki-links a:hover::after{transform:translateX(3px);color:var(--red-600)}
+[dir="rtl"] .wiki-links a::after{content:"\2190"}
+[dir="rtl"] .wiki-links a:hover::after{transform:translateX(-3px)}
+[dir="rtl"] *{letter-spacing:normal!important}
+.wiki-links .item-title{font-weight:700;font-size:14.5px;color:var(--text-primary)}
+.wiki-links .item-desc{font-size:13.5px;color:var(--text-muted);line-height:1.5;margin:0}
+
+/* Prose, Code & Callouts */
+.docs-article h2{font-size:clamp(1.3rem,2.2vw,1.55rem);font-weight:900;margin:2.25rem 0 0.7rem;letter-spacing:-0.015em;scroll-margin-top:5.5rem}
+.docs-article p{color:var(--text-muted);margin:0 0 1.05rem;font-size:15.5px;line-height:1.7}
+.docs-article ul,.docs-article ol{margin:0 0 1.25rem;padding-inline-start:1.35rem;display:grid;gap:0.5rem}
+.docs-article ul{list-style:disc}
+.docs-article ol{list-style:decimal}
+.docs-article li{color:var(--text-muted);line-height:1.65;font-size:15.5px}
+.docs-article li strong{color:var(--text-primary)}
+.docs-article code{font-family:var(--font-mono);font-size:0.875em;background:var(--surface-subtle);border:1px solid var(--border-line);border-radius:6px;padding:0.12rem 0.38rem;color:var(--text-primary)}
+.docs-article pre{background:#0E0A18;color:#F3F2FA;border:1px solid rgba(196,192,212,0.16);border-radius:12px;padding:1.1rem 1.3rem;overflow-x:auto;font-family:var(--font-mono);font-size:13.5px;line-height:1.65;margin:0 0 1.4rem}
+.docs-article pre code{background:none;border:0;padding:0;color:inherit;font-size:inherit}
+
+.callout{background:var(--surface-subtle);border:1px solid var(--border-card);border-radius:12px;padding:1rem 1.2rem;margin:1.35rem 0;display:flex;flex-direction:column;gap:0.25rem}
+.callout--warn{background:rgba(219,0,15,0.05);border-color:rgba(219,0,15,0.22)}
+:root[data-theme="dark"] .callout--warn{background:rgba(219,0,15,0.12);border-color:rgba(255,107,116,0.3)}
+.callout-label{font:700 11px/1 var(--font-mono);text-transform:uppercase;letter-spacing:0.07em;color:var(--blue)}
+.callout--warn .callout-label{color:var(--red-600)}
+:root[data-theme="dark"] .callout--warn .callout-label{color:#FF6B74}
+.callout p{margin:0;font-size:14.5px}
+
+/* Bottom Prev/Next Cards (Task-End UX) */
+.docs-pager{margin-top:2.75rem;padding-top:1.5rem;border-top:1px solid var(--border-line);display:grid;grid-template-columns:1fr;gap:0.85rem}
+@media (min-width:576px){.docs-pager{grid-template-columns:1fr 1fr}}
+.pager-card{display:flex;flex-direction:column;gap:0.25rem;padding:1rem 1.15rem;border:1px solid var(--border-card);border-radius:12px;background:var(--surface-card);text-decoration:none;transition:border-color .15s ease}
+.pager-card:hover{border-color:var(--red-600)}
+.pager-card--next{text-align:end}
+.pager-label{font:700 11px/1 var(--font-mono);text-transform:uppercase;letter-spacing:0.07em;color:var(--text-muted)}
+.pager-title{font-size:15px;font-weight:700;color:var(--text-heading)}
+
+.article-meta{margin-top:1.5rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.75rem;font-size:13px;color:var(--text-muted)}
+.article-meta a{color:var(--text-heading);text-decoration:none;font-weight:600}
+.article-meta a:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* Radova Footer */
+.site-footer{width:100%;background:#6D0000;border-top:3px solid var(--red-600);padding-block:56px 36px;padding-inline:max(var(--pad-x,1rem),calc((100% - var(--container-max,1200px))/2));color:rgba(255,255,255,0.92);box-sizing:border-box;content-visibility:auto;contain-intrinsic-size:auto 420px}
+:root[data-theme="dark"] .site-footer{background:linear-gradient(180deg,#0E0347 0%,#0B0711 100%)}
+.footer-grid{display:grid;grid-template-columns:1fr;gap:36px 32px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,0.14)}
+@media (min-width:576px){.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){.footer-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px}}
+.footer-heading{font-family:var(--font-heading);font-size:14px;font-weight:700;line-height:1.25;letter-spacing:0.02em;color:#FFFFFF;margin:0 0 16px}
+.footer-links{display:flex;flex-direction:column;align-items:flex-start;gap:10px;margin:0;padding:0;list-style:none}
+.footer-links a{color:rgba(255,255,255,0.92);font-size:14px;line-height:1.4;text-decoration:none}
+.footer-links a:hover{color:#FFFFFF;text-decoration:underline;text-underline-offset:4px}
+.footer-bottom{display:flex;flex-direction:column;align-items:flex-start;gap:20px;padding-top:28px}
+@media (min-width:768px){.footer-bottom{flex-direction:row;align-items:center;justify-content:space-between}}
+.footer-brand-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.brand-lockup-light{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+.brand-lockup-light .brand-name{font-family:var(--font-heading);font-weight:900;font-size:13px;letter-spacing:0.02em;text-transform:uppercase;color:#FFFFFF}
+.footer-copy{font-size:13px;color:rgba(255,255,255,0.88);margin:0}
+.footer-top{font-family:var(--font-mono);font-size:12.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:#FFFFFF;padding:8px 16px;border:1px solid rgba(255,255,255,0.45);border-radius:999px;text-decoration:none}
+.footer-top:hover{border-color:var(--red-600);background-color:rgba(219,0,15,0.16);color:#FFFFFF}
